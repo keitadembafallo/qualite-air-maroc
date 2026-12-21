@@ -1,0 +1,66 @@
+# Lancement complet : docker compose up --build
+#   db     : PostgreSQL 16 (données persistées dans le volume pgdata)
+#   loader : met à jour le CSV depuis Open-Meteo puis le charge dans la base (s'arrête ensuite)
+#   app    : tableau de bord Streamlit sur http://localhost:8501, connecté avec le rôle en lecture seule
+# Les valeurs ${...} viennent du fichier .env (copié depuis .env.example).
+
+# Nom fixe : sans lui, Compose prend le nom du dossier, et renommer le dossier crée un nouveau volume
+# pgdata vide (c'est arrivé le 15/12/2026 : agrégats OpenAQ perdus). Ce nom garde le volume actuel.
+name: projetperso_1_air-quality
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  loader:
+    build: .
+    command: >
+      sh -c "python collect_air_quality.py --update || echo 'Collecte impossible : chargement du CSV existant';
+             python load_to_postgres.py"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DASHBOARD_DB_USER: ${DASHBOARD_DB_USER}
+      DASHBOARD_DB_PASSWORD: ${DASHBOARD_DB_PASSWORD}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: .
+    command: streamlit run app/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    # Seuls les identifiants du rôle en lecture seule sont transmis au tableau de bord.
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB}
+      DASHBOARD_DB_USER: ${DASHBOARD_DB_USER}
+      DASHBOARD_DB_PASSWORD: ${DASHBOARD_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      loader:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
