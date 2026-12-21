@@ -1,0 +1,17 @@
+{
+  "fichiers_bruts": 4427,
+  "lignes_brutes": 431759,
+  "duree_lecture_nettoyage_s": 89.0,
+  "duree_ecriture_parquet_s": 46.3,
+  "lignes_parquet": 405697,
+  "lignes_agregats_journaliers": 14188,
+  "lignes_agregats_mensuels": 45,
+  "lignes_par_pays": {
+    "PT": 174090,
+    "ES": 120099,
+    "FR": 111508
+  },
+  "duree_agregats_s": 16.4,
+  "duree_chargement_postgres_s": 1.0,
+  "duree_totale_s": 154.8
+}

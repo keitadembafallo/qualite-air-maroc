@@ -1,0 +1,26 @@
+{
+  "pays": [
+    "MA",
+    "ES",
+    "PT",
+    "FR"
+  ],
+  "mois": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "stations_examinees": 8000,
+  "stations_retenues": 54,
+  "stations_par_pays": {
+    "MA": 0,
+    "ES": 25,
+    "PT": 4,
+    "FR": 25
+  },
+  "fichiers": 4427,
+  "octets_compresses": 3039887,
+  "station_mois_en_echec": 0,
+  "duree_decouverte_s": 86.8,
+  "duree_telechargement_s": 108.4
+}
