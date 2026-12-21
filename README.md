@@ -7,6 +7,28 @@ de l'archive OpenAQ avec PySpark.
 **Projet terminé le 21/12/2026.** Données collectées du 11/09/2026 00 h au 21/12/2026 21 h UTC (4 villes ×
 2 446 heures, 9 784 lignes, aucune heure manquante). Résultats finaux : voir « Résultats finaux » plus bas.
 
+## Aperçu
+
+Tableau de bord sur les données finales (base PostgreSQL, dernière heure : 21/12/2026 21 h UTC). Captures
+prises le 21/12/2026 avec les filtres par défaut : 4 villes, PM2.5, 30 derniers jours.
+
+**Courbes** : PM2.5 horaire des quatre villes et seuil OMS de 24 h.
+
+![Onglet Courbes : PM2.5 horaire des quatre villes](docs/captures/1_courbes_pm25.png)
+
+**Alertes OMS** : valeur du dernier jour complet par ville, jours au-dessus du seuil sur la période, tableau des dépassements.
+
+![Onglet Alertes OMS : PM2.5 par ville et jours de dépassement](docs/captures/2_alertes_oms_pm25.png)
+
+**Prévision 24 h** : observé des 72 dernières heures, notre prévision (modèle choisi automatiquement, ici la
+régression linéaire) et prévision CAMS d'Open-Meteo en tirets orange (PM2.5, Casablanca).
+
+![Onglet Prévision 24 h : notre prévision et la prévision CAMS](docs/captures/3_prevision_24h_cams.png)
+
+**OpenAQ (big data)** : moyennes mensuelles par pays des stations OpenAQ, agrégées avec PySpark.
+
+![Onglet OpenAQ : moyennes mensuelles de PM2.5 par pays](docs/captures/4_openaq_big_data.png)
+
 ## Lancement en une commande
 
 Prérequis : Docker Desktop.
@@ -77,6 +99,7 @@ depuis `data/openaq_*.csv` à chaque `docker compose up`, même sur une base neu
 | `docker-compose.yml`, `Dockerfile`, `.dockerignore` | base + chargement + application |
 | `.env.example` | modèle du fichier `.env` (identifiants PostgreSQL), sans secret |
 | `requirements.txt`, `requirements-dev.txt` | paquets Python (application ; notebook et big data en plus) |
+| `docs/captures/` | captures du tableau de bord (section « Aperçu ») |
 
 Non versionnés (`.gitignore`) : `.env` (mots de passe), `.venv/`, `__pycache__/`, `logs/` (compte rendu de
 la tâche horaire), `bigdata/raw/`, `bigdata/parquet/` et `bigdata/probe_cache_*.csv` (re-téléchargeables ou
