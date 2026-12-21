@@ -1,0 +1,10 @@
+# Outils locaux en plus de l'application : notebook de prévision et chaîne big data OpenAQ
+-r requirements.txt
+matplotlib>=3.8
+notebook>=7.0
+nbconvert>=7.0
+ipykernel>=6.0
+boto3>=1.34
+pyspark==3.5.5      # 3.5 : dernière branche compatible Java 8
+pyarrow>=14
+reverse_geocoder>=1.5

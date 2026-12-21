@@ -1,0 +1,32 @@
+# Secrets (le modèle sans secret .env.example, lui, est versionné)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Compte rendu de la tâche horaire (update_hourly.py) et autres journaux
+logs/
+*.log
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Données volumineuses de l'étape big data (re-téléchargeables)
+bigdata/raw/
+bigdata/parquet/
+bigdata/probe_cache_*.csv
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Éditeurs et système
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
